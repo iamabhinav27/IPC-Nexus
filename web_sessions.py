@@ -166,7 +166,9 @@ if PUBLIC_ORIGIN:
     if parsed.scheme != "https" or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username:
         raise ValueError("IPC_PUBLIC_ORIGIN must be an https origin, without a path")
 DEMO_PASSWORD = os.environ.get("IPC_DEMO_PASSWORD", "")
-if PUBLIC_ORIGIN and len(DEMO_PASSWORD.encode("utf-8")) < 24:
+# Set IPC_DEMO_PASSWORD="" and IPC_PUBLIC_OPEN=1 to serve the public demo without a login.
+PUBLIC_OPEN = os.environ.get("IPC_PUBLIC_OPEN", "") == "1" and not DEMO_PASSWORD
+if PUBLIC_ORIGIN and not PUBLIC_OPEN and len(DEMO_PASSWORD.encode("utf-8")) < 24:
     raise ValueError("Public mode requires IPC_DEMO_PASSWORD of at least 24 bytes. Use a random secret.")
 PUBLIC_HOST = urlsplit(PUBLIC_ORIGIN).hostname if PUBLIC_ORIGIN else None
 
@@ -206,7 +208,7 @@ class SessionMiddleware:
         if PUBLIC_ORIGIN and path != "/api/health":
             if request.url.hostname != PUBLIC_HOST:
                 return await reject(403, "Use the configured HTTPS hostname.")
-            if not authorized(request.headers.get("authorization", "")):
+            if not PUBLIC_OPEN and not authorized(request.headers.get("authorization", "")):
                 response = JSONResponse({"detail": "Invite-only IPC Nexus demo."}, status_code=401,
                     headers={"WWW-Authenticate": 'Basic realm="IPC Nexus demo", charset="UTF-8"',
                              "Cache-Control": "no-store"})
