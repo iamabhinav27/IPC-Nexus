@@ -1,0 +1,31 @@
+services:
+  ipc-nexus:
+    build: .
+    init: true
+    # Local container test; public access requires a TLS reverse proxy.
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      IPC_MAX_ACTIVE: "8"
+      IPC_MAX_SESSIONS: "32"
+      IPC_TASK_BUDGET: "96"
+      IPC_API_THREADS: "12"
+      IPC_SESSION_IDLE_SECONDS: "900"
+      IPC_LIVE_MAX_SECONDS: "300"
+      IPC_LIVE_IDLE_SECONDS: "120"
+      IPC_JOB_IDLE_SECONDS: "120"
+      IPC_JOB_MAX_SECONDS: "360"
+    cpus: 2.0
+    mem_limit: 1536m
+    pids_limit: 128
+    shm_size: 128m
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 70s
+    restart: unless-stopped
+

@@ -1,0 +1,115 @@
+
+#nx-motion{background:#0b0b0b;color:#f4f4f4;font:14px/1.55 Inter,system-ui,Arial,sans-serif;overflow:hidden;color-scheme:dark}
+#nx-motion *{box-sizing:border-box}#nx-motion h1,#nx-motion h2,#nx-motion h3,#nx-motion p{margin:0}
+#nx-motion header{padding:23px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #242424}
+#nx-motion .brand{display:flex;align-items:center;gap:10px;letter-spacing:-.5px;font-size:19px;font-weight:600}
+#nx-motion .logo{width:25px;height:25px;display:grid;place-items:center;border:1px solid #e9e9e9;border-radius:50%}
+#nx-motion nav{display:flex;align-items:center;gap:25px;color:#a4a4a4;font-size:13px}
+#nx-motion a{color:inherit;text-decoration:none}#nx-motion a:hover{color:#fff}
+#nx-motion .action,#nx-motion button{border:0;font:500 13px/1.4 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#f5f5f5;color:#111;border-radius:30px;padding:12px 19px;white-space:nowrap}
+#nx-motion a.action:hover{color:#111;background:#d7d7d7}
+#nx-motion .hero{padding:54px 5% 35px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:38px}
+#nx-motion h1{font-size:clamp(39px,6vw,67px);letter-spacing:-.065em;line-height:1.04;font-weight:500}
+#nx-motion h1 span{color:#a0a0a0}
+#nx-motion .lead{font-size:16px;color:#a5a5a5;max-width:470px;margin:23px 0 27px}
+#nx-motion .hero-art{position:relative;aspect-ratio:1.2;background:radial-gradient(ellipse at 50% 52%,#353535 0%,#1c1c1c 34%,#0e0e0e 70%);overflow:hidden;border-radius:3px}
+#nx-motion .hero-art svg{width:100%;height:100%;display:block}
+#nx-motion .hero-art .web{stroke:#777;stroke-width:.7;fill:none;opacity:.65}
+#nx-motion .hero-art .trace{stroke:#fff;stroke-width:1.4;stroke-dasharray:26 115;fill:none;opacity:.9;animation:nxmTrace 4s linear 4}
+#nx-motion .hero-art .chip{fill:#161616;stroke:#999;stroke-width:1}
+#nx-motion .hero-art .core{fill:#dadada;filter:drop-shadow(0 0 6px #fff)}
+#nx-motion .features{padding:39px 5% 44px;border-top:1px solid #272727}
+#nx-motion .sectiontop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+#nx-motion .sectiontop h2,#nx-motion .labtext h2{font-size:clamp(26px,4vw,42px);font-weight:500;letter-spacing:-.045em;line-height:1.15}
+#nx-motion .sectiontop p{max-width:300px;color:#9b9b9b;font-size:13px;margin-top:8px}
+#nx-motion .replay{background:#202020;color:#eee;flex-shrink:0;padding:9px 13px;border-radius:6px;border:1px solid #343434}
+#nx-motion .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#nx-motion .visual{background:#151515;aspect-ratio:1.15;display:grid;place-items:center;overflow:hidden;position:relative;border-radius:4px}
+#nx-motion .visual svg{width:91%;height:91%;max-width:330px}
+#nx-motion .visual .wire{stroke:#424242;fill:none;stroke-width:1.2}
+#nx-motion .visual .signal{stroke:#f2f2f2;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:15 112;animation:nxmTrace 2.7s linear 5}
+#nx-motion .visual .pulse{animation:nxmPulse 2.7s ease-in-out 5;transform-origin:center;transform-box:fill-box}
+#nx-motion .visual .pulse:nth-of-type(2n){animation-delay:.6s}
+#nx-motion .visual .pulse:nth-of-type(3n){animation-delay:1.1s}
+#nx-motion .visual .bar{transform-origin:bottom;transform-box:fill-box;animation:nxmBar 2.8s ease-in-out 5}
+#nx-motion article h3{font-size:20px;line-height:1.25;font-weight:500;margin:20px 0 7px;letter-spacing:-.5px}
+#nx-motion article p{font-size:13px;color:#a3a3a3;line-height:1.65}
+#nx-motion .lab{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;padding:42px 5%;border-top:1px solid #262626;background:#101010}
+#nx-motion .product{border:1px solid #303030;border-radius:9px;background:#161616;overflow:hidden;min-width:0;box-shadow:0 15px 50px #0008}
+#nx-motion .prodhead{display:flex;align-items:center;gap:6px;padding:12px;border-bottom:1px solid #303030;font-size:11px;color:#aaa}
+#nx-motion .prodhead span{margin-left:8px}
+#nx-motion .prodhead b{width:7px;height:7px;border-radius:50%;background:#555}
+#nx-motion .work{display:grid;grid-template-columns:105px 1fr;min-height:235px}
+#nx-motion .side{background:#121212;padding:10px 8px;font-size:11px;color:#a0a0a0;border-right:1px solid #262626;display:grid;align-content:start;gap:8px}
+#nx-motion .side strong{background:#282828;color:#f4f4f4;border-radius:3px;font-weight:500;padding:5px}
+#nx-motion .workspace{padding:12px;min-width:0}
+#nx-motion .subhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#nx-motion .subhead strong{font-size:12px;font-weight:500}
+#nx-motion .subhead span{font:10px ui-monospace,monospace;color:#aaa}
+#nx-motion .options{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+#nx-motion .options button{font-size:10px;padding:5px 8px;color:#aaa;background:#292929;border-radius:4px}
+#nx-motion .options button[aria-pressed=true]{background:#eee;color:#111}
+#nx-motion .simgraph{position:relative;background:radial-gradient(#333 1px,transparent 1px) 0 0/14px 14px,#101010;height:105px;border:1px solid #292929;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:5px;gap:0}
+#nx-motion .node{font:11px ui-monospace,monospace;padding:8px 5px;border:1px solid #666;background:#1e1e1e;border-radius:4px;text-align:center;white-space:nowrap}
+#nx-motion .connection{flex:1;max-width:30px;height:1px;background:#888;position:relative}
+#nx-motion .connection i{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;left:0;top:-2px;opacity:0}
+#nx-motion .sending .connection i{animation:nxmSend .7s linear 2}
+#nx-motion .runrow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#aaa}
+#nx-motion .runrow button{font-size:10px;padding:6px 9px}
+#nx-motion .labtext p{color:#a3a3a3;font-size:14px;margin:15px 0 20px}
+#nx-motion .links{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#d2d2d2}
+#nx-motion .links span{border-bottom:1px solid #5f5f5;padding-bottom:3px}
+#nx-motion .more{padding:40px 5%;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#nx-motion .more>div{border-top:1px solid #333;padding-top:16px}
+#nx-motion .more h3{font-size:18px;letter-spacing:-.25px;font-weight:500;margin-bottom:6px}
+#nx-motion .more p{font-size:13px;color:#a3a3a3}
+#nx-motion footer{padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #252525;color:#a0a0a0;font-size:12px}
+@keyframes nxmTrace{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}@keyframes nxmPulse{0%,100%{opacity:.5;transform:scale(.91)}45%,65%{opacity:1;transform:scale(1.08)}}@keyframes nxmBar{0%,100%{transform:scaleY(.8)}50%{transform:scaleY(1)}}@keyframes nxmSend{0%{left:0;opacity:1}100%{left:100%;opacity:0}}
+@media(max-width:680px){#nx-motion nav{display:none}#nx-motion .hero{grid-template-columns:1fr;gap:20px;padding-top:35px}#nx-motion .hero-art{aspect-ratio:1.7}#nx-motion .three{grid-template-columns:1fr 1fr;gap:18px}#nx-motion .three article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}#nx-motion .three article:last-child h3{margin-top:0}#nx-motion .lab{grid-template-columns:1fr}#nx-motion .labtext{grid-row:1}#nx-motion .sectiontop{align-items:flex-start}}
+@media(max-width:420px){#nx-motion .three,#nx-motion .more{grid-template-columns:1fr}#nx-motion .three article:last-child{display:block}#nx-motion .three article:last-child h3{margin-top:20px}#nx-motion .sectiontop{flex-wrap:wrap;gap:12px}#nx-motion .work{grid-template-columns:1fr}#nx-motion .side{display:none}#nx-motion .hero h1{font-size:38px}#nx-motion footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#nx-motion *{animation:none!important}}
+
+/* IPC Nexus industrial typography and orange accent palette */
+#nx-motion{background:#080808;color:#f5f3ef;--nxm-orange:#ff4c20}
+#nx-motion .brand{font-family:"Courier New",Courier,monospace;font-weight:800;text-transform:uppercase;letter-spacing:-.05em}
+#nx-motion .logo{background:var(--nxm-orange);border-color:var(--nxm-orange);color:#090909}
+#nx-motion h1{font-family:"Courier New",Courier,monospace;font-weight:800;text-transform:uppercase;letter-spacing:-.065em;font-size:clamp(34px,5.35vw,56px);line-height:1.06}
+#nx-motion h1 span{color:#f5f3ef}
+#nx-motion h1 span:after{content:"";display:inline-block;width:.13em;height:.13em;margin-left:.17em;background:var(--nxm-orange);vertical-align:baseline}
+#nx-motion h2{font-family:"Courier New",Courier,monospace;font-weight:800;text-transform:uppercase;letter-spacing:-.05em}
+#nx-motion .action,#nx-motion .runrow button{background:var(--nxm-orange);color:#080808}
+#nx-motion a.action:hover{background:#ff7957;color:#080808}
+#nx-motion .replay{color:var(--nxm-orange);border-color:#593021;background:#181411}
+#nx-motion .hero-art .trace,#nx-motion .visual .signal{stroke:var(--nxm-orange)}
+#nx-motion .hero-art .core{fill:var(--nxm-orange);filter:drop-shadow(0 0 5px #ff4c20)}
+#nx-motion .visual .pulse{stroke:var(--nxm-orange)}
+#nx-motion .visual .bar{fill:#ed4b26}
+#nx-motion .visual svg g[fill="#f1f1f1"]{fill:var(--nxm-orange)}
+#nx-motion .options button[aria-pressed=true]{background:var(--nxm-orange);color:#080808}
+#nx-motion .connection{background:#a94a32}#nx-motion .connection i{background:var(--nxm-orange)}
+#nx-motion .side strong{border-left:2px solid var(--nxm-orange);color:#f5f3ef;background:#251713}
+#nx-motion .subhead span,#nx-motion footer{font-family:"Courier New",Courier,monospace}
+#nx-motion .subhead span{color:#ff7957}
+@media(max-width:420px){#nx-motion .hero h1{font-size:32px}}
+
+/* Start the animation only when the artwork actually enters the viewport. */
+#nx-motion .trace,#nx-motion .signal,#nx-motion .pulse,#nx-motion .bar{animation-play-state:paused}
+#nx-motion .motion-active .trace,#nx-motion .motion-active .signal,#nx-motion .motion-active .pulse,#nx-motion .motion-active .bar{animation-play-state:running}
+#nx-motion .visual .signal{stroke-width:2.4;stroke-dasharray:24 84;animation-name:nxmVisibleTrace;animation-duration:2.4s;animation-iteration-count:8}
+#nx-motion .hero-art .trace{stroke-width:2;stroke-dasharray:28 90;animation-name:nxmVisibleTrace;animation-duration:3s;animation-iteration-count:8}
+#nx-motion .visual .bar{animation-duration:2s;animation-iteration-count:8}
+#nx-motion .visual .pulse{animation-duration:2s;animation-iteration-count:8}
+@keyframes nxmVisibleTrace{from{stroke-dashoffset:108}to{stroke-dashoffset:0}}
+
+/* Binary data field: hero background only. */
+#nx-motion .hero{position:relative;isolation:isolate;overflow:hidden}
+#nx-motion .hero>.nxm-binary{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+#nx-motion .hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.62) 34%,rgba(8,8,8,.13) 68%,rgba(8,8,8,.06) 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 24%,transparent 92%,rgba(8,8,8,.3) 100%)}
+#nx-motion .hero-art{background:radial-gradient(ellipse at 50% 52%,rgba(53,53,53,.78) 0%,rgba(28,28,28,.67) 34%,rgba(14,14,14,.45) 70%)}
+
+#nx-motion .hero-art{background:radial-gradient(ellipse at 50% 50%,rgba(46,22,12,.59),rgba(9,9,9,.43) 60%,transparent 80%)}
+#nx-motion #nxm-shape-morph{display:block;width:100%;height:100%;position:absolute;inset:0}
+
+/* Decorative process signals, scoped below the landing hero. */
+#nx-motion .features,#nx-motion .lab,#nx-motion .more{position:relative;isolation:isolate;overflow:hidden}
+#nx-motion .nxm-circuit-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}

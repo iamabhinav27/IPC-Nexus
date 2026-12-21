@@ -1,0 +1,22 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.venv
+venv
+env
+web/node_modules
+web/dist
+web/*.tsbuildinfo
+*.zip
+*.log
+tests
+docs
+
+# Never include hosted demo credentials in source or images
+.env
+.env.*
+!.env.example
+
+.audit-venv
+requirements-audit.txt

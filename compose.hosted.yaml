@@ -1,0 +1,11 @@
+# Use together with compose.yaml on a managed Linux server, behind an HTTPS
+# gateway that forwards Host and Authorization. Never expose port 8001 publicly.
+services:
+  ipc-nexus:
+    environment:
+      IPC_PUBLIC_ORIGIN: "${IPC_PUBLIC_ORIGIN:?Set the exact HTTPS origin in the server secret configuration}"
+      IPC_DEMO_PASSWORD: "${IPC_DEMO_PASSWORD:?Set a long random demo password in the server secret configuration}"
+      IPC_MAX_ACTIVE: "${IPC_MAX_ACTIVE:-2}"
+      IPC_MAX_SESSIONS: "${IPC_MAX_SESSIONS:-16}"
+      IPC_TASK_BUDGET: "${IPC_TASK_BUDGET:-48}"
+      IPC_API_THREADS: "8"

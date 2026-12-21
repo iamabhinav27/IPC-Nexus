@@ -1,0 +1,137 @@
+{
+  "CHANGELOG.md": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "1937cf17cba43df26bb98b55c5923bf3e68c541c"
+  },
+  "gui.qml": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "95fe66ae45c74d4f1859ad9cd304e78eb465dd17"
+  },
+  "ipc_engine.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "f9e46cef81577fe4f4c8a3b7e7db9657dde71364"
+  },
+  "README.md": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "fb60f76c5e61884ade5d57c3b9a4d41c0e72fff1"
+  },
+  "worker.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "4fe5ea93a26e3023d9812a25b4994a296df2dbaa"
+  },
+  "build.bat": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "d001215cb42638ec1cc3f9e046610a0698f2a530"
+  },
+  "main.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "de77a34cc1113f663c5cba63a3294feac5780173"
+  },
+  "requirements.txt": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "aa160ff90205d969bf5f304be33ca17b59faffdd"
+  },
+  ".gitignore": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "8fc255f431655a3e631f30bcaa103c32b9f98933"
+  },
+  "tests/test_backend.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "31dd3b6923b88975fd941bf05a68baeb9b17b458"
+  },
+  "tests/test_ipc_engine.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "0120b01ab54ac56338ecfd18cd82a1d1f3b9b6fb"
+  },
+  "tests/test_benchmark_engine.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-benchmarking",
+    "sha": "764ea00242297eaf61162689980e277a5a2e84cb"
+  },
+  "headless_runner.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "c7b14b34b2b00b5879313bc335561fa2c33bb3f6"
+  },
+  "event_log.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "261dad0525e6c8d70709f799a7e1118f5f7ba862"
+  },
+  "tests/test_event_log.py": {
+    "repo": "AyanChangdar/IPC_visulaizer",
+    "ref": "main",
+    "sha": "d31be49f1f3e3d8d8f4312f8f15ed8c81d0b0dcb"
+  },
+  "benchmark_engine.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-benchmarking",
+    "sha": "5b164be1f9f9b4d9d516905ecf00ec0a41a7bc36"
+  },
+  "diagnostics.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/advanced-deadlock-engine",
+    "sha": "ce2a047bd8b496a4ba4ce1823562c03fcd8285e1"
+  },
+  "tests/test_diagnostics.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/advanced-deadlock-engine",
+    "sha": "472ab562d376c4e265e0026677328eba025166ba"
+  },
+  "tests/test_bankers_algorithm.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/bankers-algorithm",
+    "sha": "271e28e565a0fc8e7f238322fb5ad215209cb8f9"
+  },
+  "deadlock_scenario.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/advanced-deadlock-engine",
+    "sha": "94a990a9d2eb5e3e65e1f2f6a7c42aa0685113ce"
+  },
+  "bankers_algorithm.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/bankers-algorithm",
+    "sha": "0fa6066d763eaca86e37a8f4e401fca493872384"
+  },
+  "ipc_inspector.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-synchronization-lab",
+    "sha": "356fc6196d4b2c4ed9b504e29ccc18effad74702"
+  },
+  "tests/test_deadlock_scenario.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/advanced-deadlock-engine",
+    "sha": "5556804ec7530085b829b0937cccdb9d5bf9d1d7"
+  },
+  "synchronization_lab.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-synchronization-lab",
+    "sha": "48cdd59bed5c902d2c8db809678bfd6d6c4e27b3"
+  },
+  "tests/test_synchronization_lab.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-synchronization-lab",
+    "sha": "34570182c8da04d2c80da14d600e872b93ce10a2"
+  },
+  "tests/test_ipc_inspector.py": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-synchronization-lab",
+    "sha": "6b76f482bfe422f3b07b8769527feb68af32dd84"
+  },
+  "docs/synchronization-lab.md": {
+    "repo": "iamabhinav27/IPC_visulaizer",
+    "ref": "feature/ipc-synchronization-lab",
+    "sha": "99a7f845b43c639f05724695792f1bb69fd47ea9"
+  }
+}

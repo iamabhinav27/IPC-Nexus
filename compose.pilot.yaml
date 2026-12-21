@@ -1,0 +1,15 @@
+# Use together with compose.yaml to reproduce a low-resource local pilot.
+# Still loopback-only, no public access and no credentials required.
+services:
+  ipc-nexus:
+    environment:
+      IPC_MAX_ACTIVE: "2"
+      IPC_MAX_SESSIONS: "16"
+      IPC_TASK_BUDGET: "48"
+      IPC_API_THREADS: "8"
+    cpus: 0.5
+    mem_limit: 512m
+    pids_limit: 96
+    shm_size: 64m
+    tmpfs:
+      - /tmp:size=32m,mode=1777
