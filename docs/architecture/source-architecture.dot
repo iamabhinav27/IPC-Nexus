@@ -1,0 +1,43 @@
+digraph Nexus {
+graph [rankdir=TB, bgcolor="#0b0b0b", pad=0.35, nodesep=0.25, ranksep=0.42, splines=polyline, fontname="DejaVu Sans", labelloc=t, labeljust=l, fontsize=21, fontcolor="#f5f4f1", label="IPC NEXUS  /  SOURCE ARCHITECTURE", dpi=155, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#171717", color="#525252", fontcolor="#f5f4f1", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.11", penwidth=1.25]
+edge [color="#aaa9a6", arrowsize=0.65, penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#c4c4c4"]
+user [label="LAB USER / BROWSER", color="#ff794f", fillcolor="#29190f", width=3.5]
+entry [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/main.tsx",label=<<B>Browser entry</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">main.tsx</FONT>>]
+app [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/App.tsx",label=<<B>Experiment dashboard</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">App.tsx</FONT>>]
+view [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/components/LiveSimulator.tsx",label=<<B>Live simulation view</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">LiveSimulator.tsx</FONT>>]
+visual [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/components/ExperimentVisual.tsx",label=<<B>Experiment visualization</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">ExperimentVisual.tsx</FONT>>]
+client [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/lib/api.ts",label=<<B>API client</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">api.ts</FONT>>, color="#ff794f"]
+api [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_api.py",label=<<B>Web API · FastAPI</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">web_api.py</FONT>>, color="#ff794f", fillcolor="#29190f"]
+session [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_sessions.py",label=<<B>Session manager</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">web_sessions.py</FONT>>]
+jobs [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_jobs.py",label=<<B>Experiment jobs</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">web_jobs.py</FONT>>]
+live [URL="https://github.com/iamabhinav27/IPC-Nexus/blob/main/live_simulator.py",label=<<B>Live simulator</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">live_simulator.py</FONT>>]
+engines [shape=plain, label=<<TABLE BORDER="1" COLOR="#8ec9ab" CELLBORDER="0" CELLSPACING="2" CELLPADDING="11" BGCOLOR="#141414"><TR><TD COLSPAN="3" BGCOLOR="#222222"><FONT COLOR="#8ec9ab"><B>EXPERIMENT ENGINES</B></FONT></TD></TR><TR><TD PORT="bench" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/benchmark_engine.py"><B>Benchmark engine</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">benchmark_engine.py</FONT></TD><TD PORT="dead" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/deadlock_scenario.py"><B>Deadlock scenario</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">deadlock_scenario.py</FONT></TD><TD PORT="sync" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/synchronization_lab.py"><B>Synchronization lab</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">synchronization_lab.py</FONT></TD></TR><TR><TD PORT="banker" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/bankers_algorithm.py"><B>Banker’s Algorithm</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">bankers_algorithm.py</FONT></TD><TD PORT="inspector" COLSPAN="2" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_inspector.py"><B>IPC inspector</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">ipc_inspector.py</FONT></TD></TR></TABLE>>]
+shared [shape=plain, label=<<TABLE BORDER="1" COLOR="#91b8e8" CELLBORDER="0" CELLSPACING="2" CELLPADDING="11" BGCOLOR="#141414"><TR><TD COLSPAN="2" BGCOLOR="#222222"><FONT COLOR="#91b8e8"><B>SHARED RUNTIME &amp; OBSERVABILITY</B></FONT></TD></TR><TR><TD PORT="capacity" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_capacity.py"><B>IPC capacity</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">ipc_capacity.py</FONT></TD><TD PORT="channel" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_engine.py"><B>IPC engine</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">ipc_engine.py</FONT></TD></TR><TR><TD PORT="worker" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/worker.py"><B>IPC worker</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">worker.py</FONT></TD><TD PORT="diagnostics" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/diagnostics.py"><B>Diagnostics</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">diagnostics.py</FONT></TD></TR></TABLE>>]
+desktop [shape=plain, label=<<TABLE BORDER="1" COLOR="#b8a1d9" CELLBORDER="0" CELLSPACING="2" CELLPADDING="11" BGCOLOR="#141414"><TR><TD COLSPAN="1" BGCOLOR="#222222"><FONT COLOR="#b8a1d9"><B>SEPARATE DESKTOP / QML</B></FONT></TD></TR><TR><TD PORT="runner" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/main.py"><B>Desktop runner</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">main.py</FONT></TD></TR><TR><TD PORT="log" BGCOLOR="#202020" HREF="https://github.com/iamabhinav27/IPC-Nexus/blob/main/event_log.py"><B>Event log</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">event_log.py</FONT></TD></TR></TABLE>>]
+subgraph cluster_web {
+label="WEB INTERFACE"; fontsize=14; fontcolor="#ff794f"; color="#454545"; style=rounded; margin=16
+entry; app; view; visual; client
+entry -> app
+app -> view
+app -> visual
+{rank=same; view; visual}
+app -> client
+view -> client
+}
+subgraph cluster_control {
+label="API & SESSION CONTROL"; fontsize=13; fontcolor="#f6b65e"; color="#454545"; style=rounded; margin=16
+api -> session [label="session ownership"]
+session -> jobs [label="owns / cancels"]
+session -> live [label="owns"]
+{rank=same; jobs; live}
+}
+user -> entry [color="#ff794f"]
+client -> api [label="HTTP / JSON",color="#ff794f",penwidth=2]
+api -> engines [label="  direct endpoints",minlen=2]
+jobs -> engines [label="  background experiments"]
+live -> shared [label="  workers / transport / capacity"]
+engines -> shared [label="  IPC / lock diagnostics"]
+{rank=same; shared; desktop}
+desktop:runner -> shared [label="uses shared modules",constraint=false,style=dashed]
+}

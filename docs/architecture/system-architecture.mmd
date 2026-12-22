@@ -1,0 +1,27 @@
+flowchart TB
+    U["User / Web Browser"]
+    F["Frontend<br/>React 19 · TypeScript · Vite · Tailwind CSS<br/>Interactive labs · Graphs · Charts · Timeline · Replay"]
+    A["API layer<br/>FastAPI + Uvicorn<br/>Railway / Docker · HTTP JSON · Static frontend"]
+    C["Session &amp; experiment control<br/>Session ownership · Job lifecycle · Workload admission"]
+    E["Process-based experiments<br/>IPC Simulator · Benchmark Engine<br/>Deadlock Detection &amp; Recovery · IPC Inspector<br/>Synchronization Lab: Producer–consumer / Race conditions"]
+    B["Banker's Algorithm<br/>Model-based experiment"]
+    W["Real process execution<br/>Python multiprocessing workers<br/>Pipes · Queues · Shared arrays · Locks · Semaphores · Barriers"]
+    M["Resource model<br/>Safety checks · Allocation · Requests · Release"]
+    T["Measured events &amp; telemetry<br/>PID · CPU · RSS · Throughput · Latency · Deliveries"]
+    S["Computed safety steps<br/>Safe sequence · Resource state"]
+    R["Results &amp; event history<br/>Structured API responses · Recorded experiment events"]
+    V["Browser visualization<br/>Live graphs · Metrics · Comparison charts · Replay"]
+
+    U --> F
+    F -->|HTTP / JSON requests| A
+    A --> C
+    C --> E & B
+    E --> W --> T
+    B --> M --> S
+    T & S --> R
+    R -->|HTTP / JSON polling via API| V
+
+    classDef accent fill:#26170f,stroke:#ff6239,color:#f5f4f1,stroke-width:2px
+    classDef layer fill:#151515,stroke:#737373,color:#f5f4f1
+    class U,A,B,R accent
+    class F,C,E,W,M,T,S,V layer

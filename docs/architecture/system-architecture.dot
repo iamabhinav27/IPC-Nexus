@@ -1,0 +1,45 @@
+digraph IPC {
+  graph [rankdir=TB, bgcolor="#0b0b0b", pad=0.32, nodesep=0.44, ranksep=0.40, splines=polyline, fontname="DejaVu Sans", labelloc=t, labeljust=l, fontsize=22, fontcolor="#f5f4f1", label="IPC NEXUS  /  SYSTEM ARCHITECTURE", dpi=155, outputorder=edgesfirst]
+  node [shape=box, style="rounded,filled", fillcolor="#151515", color="#484848", fontcolor="#f5f4f1", fontname="DejaVu Sans", fontsize=12, margin="0.24,0.13", penwidth=1.25]
+  edge [color="#a1a1a1", arrowsize=0.73, penwidth=1.5, fontname="DejaVu Sans", fontsize=10, fontcolor="#c4c4c4"]
+
+  browser [label="USER / WEB BROWSER", color="#ff6239", fillcolor="#26170f", width=3.7]
+  frontend [label=<<B>FRONTEND</B><BR/><FONT POINT-SIZE="11">React 19 · TypeScript · Vite · Tailwind CSS</FONT><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Interactive labs · Process graphs · Charts · Timeline · Replay</FONT>>, width=7.1]
+  api [label=<<B>API LAYER</B><BR/><FONT POINT-SIZE="11">FastAPI + Uvicorn</FONT><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Railway / Docker · HTTP JSON · Static frontend</FONT>>, color="#ff6239", fillcolor="#26170f", width=7.1]
+  control [shape=plain, label=<
+    <TABLE BORDER="1" COLOR="#484848" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="#151515">
+      <TR><TD COLSPAN="3" BGCOLOR="#222222"><FONT COLOR="#ff855d"><B>SESSION &amp; EXPERIMENT CONTROL</B></FONT></TD></TR>
+      <TR><TD WIDTH="170"><B>Session ownership</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">web_sessions.py</FONT></TD>
+          <TD WIDTH="190"><B>Job lifecycle</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">web_jobs.py · live_simulator.py</FONT></TD>
+          <TD WIDTH="175"><B>Workload admission</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">ipc_capacity.py</FONT></TD></TR>
+    </TABLE>>]
+  engines [shape=plain, label=<
+    <TABLE BORDER="1" COLOR="#484848" CELLBORDER="0" CELLSPACING="1" CELLPADDING="11" BGCOLOR="#151515">
+      <TR><TD COLSPAN="3" BGCOLOR="#222222"><FONT COLOR="#ff855d"><B>PROCESS-BASED EXPERIMENTS</B></FONT></TD></TR>
+      <TR><TD BGCOLOR="#29201b" WIDTH="120">IPC Simulator</TD><TD BGCOLOR="#29201b" WIDTH="120">Benchmark Engine</TD><TD BGCOLOR="#29201b" WIDTH="120">Deadlock Detection<BR/> &amp; Recovery</TD></TR>
+      <TR><TD BGCOLOR="#29201b">IPC Inspector</TD><TD COLSPAN="2" BGCOLOR="#29201b">Synchronization Lab<BR/><FONT POINT-SIZE="10">Producer–consumer · Race conditions</FONT></TD></TR>
+    </TABLE>>]
+  banker [label=<<B>Banker’s Algorithm</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Model-based experiment</FONT>>, color="#ff6239", width=2.8]
+  workers [label=<<B>REAL PROCESS EXECUTION</B><BR/><FONT POINT-SIZE="11">Python multiprocessing workers</FONT><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Pipes · Queues · Shared arrays<BR/>Locks · Semaphores · Barriers</FONT>>, width=5.7]
+  model [label=<<B>RESOURCE MODEL</B><BR/><FONT POINT-SIZE="11">Safety checks</FONT><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Allocation · Requests · Release</FONT>>, width=2.8]
+  metrics [label=<<B>Measured events &amp; telemetry</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">PID · CPU · RSS · Throughput · Latency · Deliveries</FONT>>, width=5.7]
+  steps [label=<<B>Computed safety steps</B><BR/><FONT POINT-SIZE="10" COLOR="#b8b8b8">Safe sequence · Resource state</FONT>>, width=2.8]
+  results [label=<<B>RESULTS &amp; EVENT HISTORY</B><BR/><FONT POINT-SIZE="11">Structured API responses · Recorded experiment events</FONT>>, color="#ff6239", fillcolor="#26170f", width=7.1]
+  display [label=<<B>BROWSER VISUALIZATION</B><BR/><FONT POINT-SIZE="11">Live graphs · Metrics · Comparison charts · Replay</FONT>>, width=7.1]
+
+  browser -> frontend [color="#ff6239",penwidth=2]
+  frontend -> api [label=" HTTP / JSON requests",color="#ff6239",penwidth=2]
+  api -> control
+  control -> engines
+  control -> banker
+  {rank=same; engines; banker}
+  engines -> workers 
+  banker -> model
+  {rank=same; workers; model}
+  workers -> metrics
+  model -> steps
+  {rank=same; metrics; steps}
+  metrics -> results
+  steps -> results
+  results -> display [label=" HTTP / JSON polling via API",color="#ff6239",penwidth=2]
+}

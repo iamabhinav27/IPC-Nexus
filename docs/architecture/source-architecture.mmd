@@ -1,0 +1,100 @@
+%% Adapted from the supplied GitDiagram source; dependencies checked against repository main.
+flowchart TD
+  user(("Lab user"))
+  subgraph web["Web interface"]
+    entry["Browser entry<br/>[main.tsx]"]
+    app["Experiment dashboard<br/>[App.tsx]"]
+    view["Live simulation view<br/>[LiveSimulator.tsx]"]
+    visual["Experiment visualization<br/>[ExperimentVisual.tsx]"]
+    client["API client<br/>[api.ts]"]
+  end
+  subgraph request["Request and session management"]
+    api["Web API<br/>[web_api.py]"]
+    session["Session manager<br/>[web_sessions.py]"]
+    jobs["Experiment jobs<br/>[web_jobs.py]"]
+    live["Live simulator<br/>[live_simulator.py]"]
+  end
+  subgraph engines["Experiment engines"]
+    bench["Benchmark engine<br/>[benchmark_engine.py]"]
+    dead["Deadlock scenario<br/>[deadlock_scenario.py]"]
+    sync["Synchronization lab<br/>[synchronization_lab.py]"]
+    banker["Banker’s Algorithm<br/>[bankers_algorithm.py]"]
+    inspector["IPC inspector<br/>[ipc_inspector.py]"]
+  end
+  subgraph shared["Shared runtime and observability"]
+    capacity["IPC capacity<br/>[ipc_capacity.py]"]
+    channel["IPC engine<br/>[ipc_engine.py]"]
+    worker["IPC worker<br/>[worker.py]"]
+    diagnostics["Diagnostics<br/>[diagnostics.py]"]
+  end
+  subgraph desktop["Separate desktop application / QML"]
+    runner["Desktop runner<br/>[main.py]"]
+    log["Event log<br/>[event_log.py]"]
+  end
+  user -->|"opens application"| entry
+  entry -->|"mounts"| app
+  app -->|"renders"| view
+  app -->|"renders"| visual
+  app -->|"sends requests"| client
+  view -->|"polls live data"| client
+  client -->|"HTTP / JSON"| api
+  api -->|"resolves browser session"| session
+  session -->|"owns / cancels jobs"| jobs
+  session -->|"owns simulator"| live
+  api -->|"starts / polls / stops"| jobs
+  api -->|"starts / polls / stops"| live
+  api -->|"direct benchmark"| bench
+  api -->|"direct scenario"| dead
+  api -->|"direct safety check"| banker
+  api -->|"direct inspection"| inspector
+  api -->|"direct synchronization"| sync
+  api -->|"admission cost"| capacity
+  jobs -->|"runs benchmark"| bench
+  jobs -->|"runs scenario"| dead
+  jobs -->|"runs synchronization"| sync
+  jobs -->|"checks safety"| banker
+  jobs -->|"runs inspection"| inspector
+  jobs -->|"admission cost"| capacity
+  bench -->|"uses transport"| channel
+  inspector -->|"uses transport"| channel
+  dead -->|"records lock events"| diagnostics
+  live -->|"records waits"| diagnostics
+  live -->|"uses transport"| channel
+  live -->|"estimates workload"| capacity
+  live -->|"starts processes"| worker
+  runner -->|"tracks waits"| diagnostics
+  runner -->|"writes events"| log
+  runner -->|"uses transport"| channel
+  runner -->|"starts processes"| worker
+  worker -->|"uses LockWait"| diagnostics
+  click entry "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/main.tsx" "View web/src/main.tsx"
+  click app "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/App.tsx" "View web/src/App.tsx"
+  click view "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/components/LiveSimulator.tsx" "View web/src/components/LiveSimulator.tsx"
+  click visual "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/components/ExperimentVisual.tsx" "View web/src/components/ExperimentVisual.tsx"
+  click client "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web/src/lib/api.ts" "View web/src/lib/api.ts"
+  classDef webTone fill:#161616,stroke:#ff794f,stroke-width:1.5px,color:#f5f4f1
+  class entry,app,view,visual,client webTone
+  click api "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_api.py" "View web_api.py"
+  click session "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_sessions.py" "View web_sessions.py"
+  click jobs "https://github.com/iamabhinav27/IPC-Nexus/blob/main/web_jobs.py" "View web_jobs.py"
+  click live "https://github.com/iamabhinav27/IPC-Nexus/blob/main/live_simulator.py" "View live_simulator.py"
+  classDef requestTone fill:#161616,stroke:#f6b65e,stroke-width:1.5px,color:#f5f4f1
+  class api,session,jobs,live requestTone
+  click bench "https://github.com/iamabhinav27/IPC-Nexus/blob/main/benchmark_engine.py" "View benchmark_engine.py"
+  click dead "https://github.com/iamabhinav27/IPC-Nexus/blob/main/deadlock_scenario.py" "View deadlock_scenario.py"
+  click sync "https://github.com/iamabhinav27/IPC-Nexus/blob/main/synchronization_lab.py" "View synchronization_lab.py"
+  click banker "https://github.com/iamabhinav27/IPC-Nexus/blob/main/bankers_algorithm.py" "View bankers_algorithm.py"
+  click inspector "https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_inspector.py" "View ipc_inspector.py"
+  classDef enginesTone fill:#161616,stroke:#8ec9ab,stroke-width:1.5px,color:#f5f4f1
+  class bench,dead,sync,banker,inspector enginesTone
+  click capacity "https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_capacity.py" "View ipc_capacity.py"
+  click channel "https://github.com/iamabhinav27/IPC-Nexus/blob/main/ipc_engine.py" "View ipc_engine.py"
+  click worker "https://github.com/iamabhinav27/IPC-Nexus/blob/main/worker.py" "View worker.py"
+  click diagnostics "https://github.com/iamabhinav27/IPC-Nexus/blob/main/diagnostics.py" "View diagnostics.py"
+  classDef sharedTone fill:#161616,stroke:#91b8e8,stroke-width:1.5px,color:#f5f4f1
+  class capacity,channel,worker,diagnostics sharedTone
+  click runner "https://github.com/iamabhinav27/IPC-Nexus/blob/main/main.py" "View main.py"
+  click log "https://github.com/iamabhinav27/IPC-Nexus/blob/main/event_log.py" "View event_log.py"
+  classDef desktopTone fill:#161616,stroke:#b8a1d9,stroke-width:1.5px,color:#f5f4f1
+  class runner,log desktopTone
+  class user webTone
